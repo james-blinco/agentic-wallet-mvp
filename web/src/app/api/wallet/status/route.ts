@@ -1,8 +1,8 @@
 export const runtime = 'nodejs';
 import { NextResponse } from 'next/server';
-import { runAwal } from '@/lib/awal';
+import { callWorker } from '@/lib/worker';
 
 export async function GET() {
-  const r = await runAwal(['status']);
-  return NextResponse.json(r, { status: r.ok ? 200 : 500 });
+  const r = await callWorker('/wallet/status', { method: 'GET' });
+  return NextResponse.json(r.body, { status: r.status });
 }

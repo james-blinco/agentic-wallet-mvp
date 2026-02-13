@@ -7,28 +7,28 @@ Demonstrate a live AI-agent payment workflow using Coinbase Agentic Wallet + x40
 3) Agent calls a paid API endpoint (x402 buyer flow)
 4) Agent can expose one paid endpoint (x402 seller flow)
 
-## Proposed demo brand
-- Name: **FluxPay AI**
-- Tagline: "Agents that can pay and get paid."
+## Architecture (current)
+- `web/` (Next.js on Vercel): UI + API proxy layer
+- `worker/` (Node/Express on Railway/Fly/VM): executes AWAL wallet/x402 commands
+
+Reason: Vercel serverless cannot reliably execute AWAL CLI wallet operations.
 
 ## MVP scope
-- Wallet ops via `awal` CLI (auth, address, balance, send/trade optional)
-- Buyer demo: call at least one x402 paid endpoint and return successful paid response
-- Seller demo: expose one paid endpoint with pricing + settlement proof
-- Minimal web UI for status + demo buttons
-
-## Out-of-scope (v1)
-- Production treasury automation
-- Multi-wallet orchestration
-- Custom settlement accounting
-- Advanced compliance ops
+- Wallet ops via AWAL (`auth/status/address/balance`)
+- Buyer demo: pay x402 endpoint and return paid response
+- Seller demo notes + endpoint wiring pattern
+- Minimal web UI
 
 ## Success criteria
-- End-to-end payment flow works from UI and CLI
-- Demonstrable transaction/payment proof in logs
-- Reproducible setup script + env template
-- Deployable public demo URL
+- End-to-end payment flow works from deployed UI
+- Proof captured (address, pre/post balance, paid tx hash)
+- Reproducible env setup and deploy docs
 
-## Current status
-- Planning complete
-- Awaiting wallet auth OTP + deploy credentials for go-live
+## Repo layout
+- `web/` Next.js app
+- `worker/` wallet execution service
+- `brand/` demo assets
+
+## Status
+- Vercel app deployed and live: `https://fluxpay-ai-mvp.vercel.app`
+- Worker scaffold complete; pending deploy + env setup

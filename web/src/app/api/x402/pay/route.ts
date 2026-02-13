@@ -1,6 +1,6 @@
 export const runtime = 'nodejs';
 import { NextResponse } from 'next/server';
-import { runAwal } from '@/lib/awal';
+import { callWorker } from '@/lib/worker';
 
 const allow = (process.env.ALLOWED_X402_HOSTS || '').split(',').map(s => s.trim()).filter(Boolean);
 
@@ -11,6 +11,10 @@ export async function POST(req: Request) {
   if (allow.length && !allow.some(h => url.includes(h))) {
     return NextResponse.json({ ok: false, error: 'url not in ALLOWED_X402_HOSTS' }, { status: 400 });
   }
-  const r = await runAwal(['x402', 'pay', url]);
-  return NextResponse.json(r, { status: r.ok ? 200 : 500 });
+
+  const r = await callWorker('/x402/pay', {
+    method: 'POST',
+    body: JSON.stringify({ url, amount: body.amount }),
+  });
+  return NextResponse.json(r.body, { status: r.status });
 }
